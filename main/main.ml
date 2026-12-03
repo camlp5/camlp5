@@ -28,9 +28,9 @@ value print_location loc =
   if fname <> "-" then
     let line = Ploc.line_nb loc in
     let bol = Ploc.bol_pos loc in
-    eprintf "%s" (string_of_loc fname line (bp - bol + 1) (ep - bol + 1))
+    eprintf "%s%!" (string_of_loc fname line (bp - bol + 1) (ep - bol + 1))
   else
-    eprintf "At location %d-%d\n" bp ep
+    eprintf "At location %d-%d\n%!" bp ep
 ;
 
 value print_warning loc s = do {
