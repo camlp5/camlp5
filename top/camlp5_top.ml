@@ -51,12 +51,15 @@ value highlight_locations lb loc1 loc2 =
 value print_location lb loc =
   if List.mem Toploop.input_name.val [""; "//toplevel//"] then
     highlight_locations lb loc (-1, -1)
-  else
+  else do {
     IFDEF OCAML_VERSION <= OCAML_2_99 THEN
       Toploop.print_location (Ast2pt.mkloc loc)
     ELSE
       Toploop.print_location Format.err_formatter (Ast2pt.mkloc loc)
-    END
+    END;
+    Format.pp_force_newline Format.err_formatter ();
+    Format.pp_print_flush Format.err_formatter ();
+  }
 ;
 
 value wrap f shfn lb =
