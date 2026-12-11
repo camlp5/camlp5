@@ -672,7 +672,7 @@ value match_assoc_list pc pwel =
         has_vertic
       else False
     in
-    pprintf pc "[ %p ]"
+    pprintf pc "| %p@ end"
       (vlist2 (match_assoc_sh force_vertic)
          (bar_before (match_assoc_sh force_vertic)))
       pwel
